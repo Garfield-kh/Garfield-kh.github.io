@@ -243,7 +243,7 @@
     <details class="figdet">
       <summary><span>Paper figures</span> Figure 1 (teaser) and Figure 2 (overview)</summary>
       <figure class="fig">
-        <img src="assets/fig1_teaser.jpg?v=10300210" alt="Figure 1: (a) harness RSI loop around a frozen ~180B teacher; (b) success on RoboTwin-50 across harness versions H1 to H*; (c) final students on six benchmarks." width="2400" height="803" loading="lazy">
+        <img src="assets/fig1_teaser.jpg?v=11091440" alt="Figure 1: (a) harness RSI loop around a frozen ~180B teacher; (b) success on RoboTwin-50 across harness versions H1 to H*; (c) final students on six benchmarks." width="2400" height="803" loading="lazy">
         <figcaption><b>Figure 1.</b> (a) With teacher weights frozen, RSI improves the harness; we then freeze the final harness, collect teacher trajectories, and distill small students. (b) Harness evolution improves the teacher and other frozen planners; students trained separately at four harness versions each approach their corresponding teacher. (c) Final students on training and unseen benchmarks.</figcaption>
       </figure>
       <figure class="fig">
@@ -329,7 +329,7 @@
     <table id="main-table" class="results"></table>
   </div>
   <div class="wide table-more"><button id="table-toggle" class="table-toggle" type="button" aria-expanded="false" aria-controls="main-table"><svg class="tt-chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt-label">Show published results and competitor runs</span></button></div>
-  <p class="wide tnotes"><sup>a</sup> Original LIBERO suites, single seed. <sup>b</sup> Ground-truth coordinates, boxes, and in-context examples. <sup>c,d</sup> Stop on success. <sup>e</sup> Final-state success only, without requiring a successful finish declaration. <sup>f</sup> Position and task perturbations only (360 episodes), simulator point clouds; the student is trained on rollouts of the same tasks and tested on unseen seeds. <sup>†</sup> &gt;5% unknown outcomes, counted as failures. ✓/✗: condition satisfied / not satisfied; –: unavailable.</p>
+  <p class="wide tnotes"><sup>a</sup> Original LIBERO suites, single seed. <sup>b</sup> Ground-truth coordinates, boxes, and in-context examples. <sup>c,d</sup> Stop on success. <sup>e</sup> Position and task perturbations only (360 episodes), simulator point clouds; the student is trained on rollouts of the same tasks and tested on unseen seeds. <sup>f</sup> Official code and settings (per-step success flag, 90-minute budget) on our episodes. <sup>†</sup> &gt;5% unknown outcomes, counted as failures. ✓/✗: condition satisfied / not satisfied; –: unavailable.</p>
 
   <div class="wide two-col">
     <figure class="panel chart-card">

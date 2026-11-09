@@ -730,18 +730,17 @@
     { m: "GPT-6 Astra, zero-shot", c: "NNNYY", v: ["53.2", "–", "–", "–", "–", "–", "–"] },
     { m: "GPT-5.4, Guava harness", c: "NNYYY", v: ["–", "90.4", "–", "–", "–", "–", "–"] },
     { m: "MotorMind, GPT-6 Sol", c: "NNNYY", v: ["–", "–", "83.3<sup>a</sup>", "–", "–", "–", "–"] },
-    { m: "World Action Agent, Gemini 3.7 Flash", c: "NNNYN", v: ["–", "–", "75.6<sup>f</sup>", "–", "–", "–", "–"] },
-    { m: "World Action Agent, Qwen3.5-9B student", c: "NNNYN", v: ["–", "–", "43.3<sup>f</sup>", "–", "–", "–", "–"] },
+    { m: "World Action Agent, Gemini 3.7 Flash", c: "NNNYN", v: ["–", "–", "75.6<sup>e</sup>", "–", "–", "–", "–"] },
+    { m: "World Action Agent, Qwen3.5-9B student", c: "NNNYN", v: ["–", "–", "43.3<sup>e</sup>", "–", "–", "–", "–"] },
     { m: "SoFar, GPT-4o", c: "NNYYY", v: ["–", "–", "–", "74.9", "58.3", "–", "–"] },
     { m: "π<sub>0</sub>-FAST, fine-tuned", c: "YYYYN", v: ["–", "–", "–", "61.9", "32.1", "43.1", "–"] },
     { m: "GPT-4o, EmbodiedBench<sup>b</sup>", c: "NNYNY", v: ["–", "–", "–", "–", "–", "–", "28.9"] },
     { group: "Same episodes, competitors’ official harnesses, run by us" },
     { sub: "Open 4B agents" },
-    { m: "PyRUA-Lean-4B", c: "YYYYN", n: ["64/500", "", "53/300"], v: ["12.8", "–", "17.7<sup>e</sup>", "–", "–", "–", "–"] },
+    { m: "PyRUA-Lean-4B", key: "pyrua4b_official", c: "YYNYN", n: ["230/500", "", "180/300"], v: ["46.0<sup>f</sup>", "–", "60.0<sup>f</sup>", "–", "–", "–", "–"] },
     { m: "Guava-4B", c: "YYYYY", n: ["", "380/450", ""], v: ["–", "84.4", "–", "–", "–", "–", "–"] },
     { sub: "Same model as our teacher (Qwen3.8-Flash-Next), competitors’ harnesses" },
     { m: "MotorMind + Qwen3.8-Flash-Next<sup>c</sup>", c: "YYNYY", n: ["", "", "172/300"], v: ["–", "–", "57.3", "–", "–", "–", "–"] },
-    { m: "PyRUA-Lean + Qwen3.8-Flash-Next", c: "YYYYN", n: ["91/500", "", "159/300"], v: ["18.2", "–", "53.0", "–", "–", "–", "–"] },
     { m: "Guava harness + Qwen3.8-Flash-Next", c: "YYYYY", n: ["", "355/450", ""], v: ["–", "78.9", "–", "–", "–", "–", "–"] },
     { sub: "Open harness-RSI model" },
     { m: "SenseNova-RoboRSI-27B<sup>d</sup>", c: "YYNYY", n: ["", "", "211/300"], v: ["–", "–", "70.3", "–", "–", "–", "–"] },
@@ -755,7 +754,7 @@
   ];
   // Compact (default) view: our block plus the strongest competitor run per training benchmark
   // (same episodes, their official harnesses). The full table is one click away.
-  const KEY_BASELINES = ["Guava-4B", "PyRUA-Lean + Qwen3.8-Flash-Next", "SenseNova-RoboRSI-27B<sup>d</sup>"];
+  const KEY_BASELINES = ["Guava-4B", "pyrua4b_official", "SenseNova-RoboRSI-27B<sup>d</sup>"];   // 11-09: RoboTwin strongest = PyRUA-Lean-4B official setting (46.0)
   function renderTable() {
     const n = 1 + COND.length + COLS.length;
     const zc = (i) => (i >= 3 ? "zs" : "") + (i === 3 ? " split" : "");
@@ -772,7 +771,7 @@
     };
     const oursAt = ROWS.findIndex((r) => r.group && r.group.startsWith("Ours"));
     const others = ROWS.slice(0, oursAt), ours = ROWS.slice(oursAt);
-    const keyRows = KEY_BASELINES.map((m) => ROWS.find((r) => r.m === m)).filter(Boolean);
+    const keyRows = KEY_BASELINES.map((m) => ROWS.find((r) => r.key === m || r.m === m)).filter(Boolean);
     const hiddenCount = others.filter((r) => r.m).length - keyRows.length;
     const body = row({ group: "Strongest competitor run per training benchmark (same episodes, their official harnesses, run by us)" }, "x-compact")
       + keyRows.map((r) => row(r, "x-compact")).join("")
