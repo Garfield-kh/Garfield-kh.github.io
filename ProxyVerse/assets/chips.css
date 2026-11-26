@@ -1,0 +1,84 @@
+:root {
+  --ch-driving: #6aa0f5;
+  --ch-outdoor: #f09a63;
+  --ch-indoor: #3fc4d0;
+  --ch-other: #9aa6ba;
+  --ch-drv-1: #5b8fe8;
+  --ch-drv-2: #93b9fa;
+  --ch-drv-3: #b4cdf7;
+  --ch-neutral: #8b95a8;
+  --ch-card: #2e3542;
+  --ch-card-hi: #384152;
+  --ch-line: #465064;
+  --ch-text: #e9edf4;
+  --ch-c: var(--ch-other);
+}
+
+html:root { --indoor: var(--ch-indoor); }
+html body .ds3 { --ds3-indoor: var(--ch-indoor); }
+
+[data-ch-domain="driving"] { --ch-c: var(--ch-driving); }
+[data-ch-domain="outdoor"] { --ch-c: var(--ch-outdoor); }
+[data-ch-domain="indoor"]  { --ch-c: var(--ch-indoor); }
+[data-ch-domain="other"]   { --ch-c: var(--ch-other); }
+[data-ch-domain][data-ch-tone="1"] { --ch-c: var(--ch-drv-1); }
+[data-ch-domain][data-ch-tone="2"] { --ch-c: var(--ch-drv-2); }
+[data-ch-domain][data-ch-tone="3"] { --ch-c: var(--ch-drv-3); }
+
+html body .res-jump { gap: 10px; margin: -14px auto 24px; justify-content: center; font-size: 15px; }
+html body .res-jump .res-jump-a {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 10px 8px 14px;
+  background: var(--ch-card); border: 1px solid var(--ch-line); border-radius: 10px;
+  color: var(--ch-text); font-size: 15.5px; font-weight: 600; line-height: 1.2; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+html body .res-jump .res-jump-a:hover { background: var(--ch-card-hi); border-color: #6b7690; color: #fff; }
+html body .res-jump .res-jump-a .ch-n { background: #4a5468; color: #f1f3f7; }
+
+.ch-n {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px;
+  padding: 0 6px; box-sizing: border-box; border-radius: 10px;
+  background: var(--ch-c); color: #161a21; font: 700 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums; flex: 0 0 auto;
+}
+
+html body .res-slice .res-stitle { display: flex; align-items: center; gap: 10px; }
+html body .res-slice .res-stitle::before {
+  content: ""; width: 5px; height: 1.05em; border-radius: 3px; background: var(--ch-neutral); flex: 0 0 auto;
+}
+
+html body .picker { gap: 10px 22px; }
+html body .picker .pg { gap: 8px; align-items: center; }
+html body .picker .pg-label {
+  display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--ch-text);
+  margin: 0; padding: 5px 10px 5px 9px; border-radius: 8px; border-left: 3px solid var(--ch-c);
+  background: color-mix(in srgb, var(--ch-c) 18%, transparent); white-space: nowrap;
+}
+html body .picker .pg > .ch-n { margin-left: -4px; }
+html body .picker .pg > .pk-gcount { margin: 0 2px 0 0; }
+
+html body .picker .pill, html body [data-ch-domain] .pill {
+  font-size: 14.5px; font-weight: 500; min-height: 34px; padding: 6px 14px; box-sizing: border-box;
+  background: var(--ch-card-hi); color: var(--ch-text); border-radius: 17px;
+  border: 1px solid color-mix(in srgb, var(--ch-c) 65%, #465064);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+html body .picker .pill:hover, html body [data-ch-domain] .pill:hover { background: #445066; border-color: var(--ch-c); color: #fff; }
+html body .picker .pill.on, html body [data-ch-domain] .pill.on,
+html body [data-ch-domain] .pill.ds3-on, html body [data-ch-domain] .pill[aria-pressed="true"] {
+  background: var(--ch-c); border-color: var(--ch-c); color: #161a21; font-weight: 650;
+}
+
+@media (max-width: 600px) {
+  html body .res-jump { gap: 8px; margin: -6px auto 18px; }
+  html body .res-jump .res-jump-a { font-size: 14px; padding: 7px 8px 7px 11px; }
+  html body .picker { gap: 8px 14px; }
+  html body .picker .pg { flex-wrap: wrap; }
+  html body .picker .pg-label { font-size: 13px; }
+  html body .picker .pill, html body [data-ch-domain] .pill { font-size: 13.5px; min-height: 32px; padding: 5px 12px; }
+}
+
+html body .res-slice .picker { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+html body .res-slice .picker .pg { display: flex; flex-wrap: wrap; align-items: center; width: 100%; gap: 8px; }
+html body .res-slice .picker .pg > .pg-label { flex: 0 0 auto; min-width: 132px; }
+@media (max-width: 700px) { html body .res-slice .picker .pg > .pg-label { min-width: 0; } }
