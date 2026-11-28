@@ -894,3 +894,20 @@ table.results th.bh { white-space: nowrap; }
 }
 .dp-ctrl .rr-spd-l { margin-left: 4px; }
 @media (max-width: 760px) { .dp-ctrl:has(.pp-spd) { flex-wrap: wrap; } .dp-ctrl:has(.pp-spd) .dp-track { flex: 1 1 60%; } }
+
+/* play overlay on the overview video (shown until it starts) */
+.promo-play { position: absolute; inset: 0 0 56px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding-top: 9%; border: 0; cursor: pointer; color: #fff; background: transparent; transition: opacity .3s; }
+.promo-play-ring { display: block; width: 120px; height: 120px; filter: drop-shadow(0 0 14px rgba(34,211,238,.45)); transition: transform .25s, filter .25s; }
+.pp-hud { display: block; width: 100%; height: 100%; overflow: visible; }
+.pp-spin, .pp-spin2 { transform-origin: 60px 60px; }
+.pp-spin { animation: ppSpin 18s linear infinite; }
+.pp-spin2 { animation: ppSpin 6s linear infinite reverse; }
+@keyframes ppSpin { to { transform: rotate(360deg); } }
+.promo-play-txt { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: #a5f3fc; text-shadow: 0 0 10px rgba(34,211,238,.6); }
+.promo-play:hover .promo-play-ring, .promo-play:focus-visible .promo-play-ring { transform: scale(1.07); filter: drop-shadow(0 0 22px rgba(34,211,238,.75)); }
+.promo-play:hover .pp-spin2 { animation-duration: 2.5s; }
+.promo-play:focus-visible { outline: none; }
+.promo-frame.playing .promo-play { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pp-spin, .pp-spin2 { animation: none; } }
+@media (max-width: 760px) { .promo-play-ring { width: 78px; height: 78px; } .promo-play-txt { font-size: .62rem; letter-spacing: .16em; } }

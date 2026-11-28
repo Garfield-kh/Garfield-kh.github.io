@@ -1026,6 +1026,15 @@
   }
 
   /* =================== boot =================== */
+
+  // overview video: play overlay until the video starts; back on end
+  (function initPromoPlay() {
+    const v = document.getElementById("promo-video"); if (!v) return;
+    const fr = v.closest(".promo-frame"), b = fr && fr.querySelector(".promo-play"); if (!b) return;
+    b.addEventListener("click", () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    v.addEventListener("play", () => fr.classList.add("playing"));
+    v.addEventListener("ended", () => fr.classList.remove("playing"));
+  })();
   renderAuthors(); renderLinks("#links"); renderLinks("#links2"); renderBib(); countUp(); initAbstract();
   initHow(); renderCurve(); renderTable(); renderCost(); renderSize(); renderCaps();
   loadIndex().then((index) => {

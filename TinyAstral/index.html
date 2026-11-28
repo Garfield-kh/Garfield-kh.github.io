@@ -105,10 +105,21 @@
   <div class="wide">
     <figure class="promo">
       <div class="promo-frame">
-        <video id="promo-video" controls playsinline preload="metadata" poster="assets/tinyastral_promo_poster.jpg" width="1920" height="1080">
+        <video id="promo-video" controls playsinline preload="metadata" poster="assets/tinyastral_promo_poster_title.jpg" width="1920" height="1080">
           <source src="assets/tinyastral_promo_720.mp4?v=original-think-20261102" type="video/mp4" media="(max-width: 760px)">
           <source src="assets/tinyastral_promo.mp4?v=original-think-20261102" type="video/mp4">
         </video>
+        <button class="promo-play" type="button" aria-label="Play the 85-second overview video">
+          <span class="promo-play-ring" aria-hidden="true"><svg class="pp-hud" viewBox="0 0 120 120" width="120" height="120">
+            <defs><linearGradient id="ppg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+              <radialGradient id="ppc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(34,211,238,.28)"/><stop offset="1" stop-color="rgba(6,11,19,.55)"/></radialGradient></defs>
+            <g class="pp-spin"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#ppg)" stroke-width="1.5" stroke-dasharray="4 7" opacity=".8"/></g>
+            <g class="pp-spin2"><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/><path d="M60 110 A50 50 0 0 1 10 60" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/></g>
+            <circle cx="60" cy="60" r="40" fill="url(#ppc)" stroke="rgba(103,232,249,.65)" stroke-width="1.5"/>
+            <path d="M52 44 L78 60 L52 76 Z" fill="url(#ppg)" stroke="#e0fbff" stroke-width="1" stroke-linejoin="round"/>
+          </svg></span>
+          <span class="promo-play-txt">85-second overview · sound on</span>
+        </button>
       </div>
       <figcaption class="promo-cap">Harness evolution, distillation into a 4B student, six benchmarks and the real arm, with sound.</figcaption>
     </figure>
