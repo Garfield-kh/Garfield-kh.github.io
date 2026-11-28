@@ -101,7 +101,7 @@
  ],
  "think_mode": "original",
  "outcome_label": "Task success (human-judged)",
- "page_caption": "TinyAstral-4B closed loop on a real SO-ARM101 arm, 8 tool calls. Think text is taken verbatim from the original run log for all 8 tool calls. The planner stacks the blue roll on the white one, re-locates the rolls and stacks the brown roll on the blue one; the operator then stopped the run and judged the stack a success. Arm motion is fast-forwarded (speed shown on the video).",
+ "page_caption": "TinyAstral-4B closed loop on a real SO-ARM101 arm, 8 tool calls. The planner stacks the blue roll on the white one, re-locates the rolls and stacks the brown roll on the blue one. Arm motion is fast-forwarded (speed shown on the video).",
  "page_speed": "partly fast-forwarded",
  "planner_note": "Each call the planner sees front, wrist and side camera images (+ depth) and the robot state, and returns exactly one tool call.",
  "think_provenance": "Original model thinking · recorded during the run",

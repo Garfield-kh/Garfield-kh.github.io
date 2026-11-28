@@ -122,7 +122,7 @@
   }
  ],
  "outcome_label": "Task success (human-judged)",
- "page_caption": "TinyAstral-4B closed loop on a real SO-ARM101 arm, 10 model calls: it locates the objects, grasps and lifts the pink ball, releases it above the pink box, homes the arm, then grasps the blue ball and places it in the blue box. The operator stopped the run at the final done call and judged it a success. Arm motion is fast-forwarded (speed shown on the video).",
+ "page_caption": "TinyAstral-4B closed loop on a real SO-ARM101 arm, 10 model calls: it locates the objects, grasps and lifts the pink ball, releases it above the pink box, homes the arm, then grasps the blue ball and places it in the blue box. Arm motion is fast-forwarded (speed shown on the video).",
  "page_speed": "partly fast-forwarded",
  "planner_note": "Each call the planner sees front, wrist and side camera images (+ depth) and the robot state, and returns exactly one tool call."
 }
