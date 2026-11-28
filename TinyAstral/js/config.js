@@ -10,9 +10,9 @@ window.SITE_CONFIG = {
   // Public author list (from the arXiv branch of the paper). Only shown when ANON === false.
   authors: [
     { name: "Kehong Gong", aff: [1], url: "" },
-    { name: "Xiaoxu Zheng", aff: [1], url: "" },
-    { name: "Guanli Hou", aff: [2], url: "" },
     { name: "Seunghun Lee", aff: [1], url: "" },
+    { name: "Guanli Hou", aff: [2], url: "" },
+    { name: "Xiaoxu Zheng", aff: [1], url: "" },
     { name: "Mengqi Guo", aff: [1], url: "", br: true },   // line break after this name, as in the paper
     { name: "Runjia Tan", aff: [3], url: "" },
     { name: "Zhengyu Wen", aff: [2], url: "" },
