@@ -1,0 +1,1425 @@
+{
+ "models": [
+  {
+   "id": "dm05",
+   "label": "DM0.5"
+  },
+  {
+   "id": "pi05",
+   "label": "π0.5"
+  },
+  {
+   "id": "pyrua_lean",
+   "label": "PyRUA-Lean (GPT-6 Astra)"
+  },
+  {
+   "id": "tinyastral",
+   "label": "TinyAstral-4B"
+  }
+ ],
+ "suites": [
+  {
+   "label": "Pick and Place",
+   "split": "ID",
+   "rates": {
+    "dm05": 55.0,
+    "pi05": 70.0,
+    "pyrua_lean": 85.0,
+    "tinyastral": 80.0
+   },
+   "counts": {
+    "dm05": [
+     11,
+     20
+    ],
+    "pi05": [
+     14,
+     20
+    ],
+    "pyrua_lean": [
+     17,
+     20
+    ],
+    "tinyastral": [
+     16,
+     20
+    ]
+   }
+  },
+  {
+   "label": "Pushing",
+   "split": "ID",
+   "rates": {
+    "dm05": 25.0,
+    "pi05": 50.0,
+    "pyrua_lean": 75.0,
+    "tinyastral": 85.0
+   },
+   "counts": {
+    "dm05": [
+     5,
+     20
+    ],
+    "pi05": [
+     10,
+     20
+    ],
+    "pyrua_lean": [
+     15,
+     20
+    ],
+    "tinyastral": [
+     17,
+     20
+    ]
+   }
+  },
+  {
+   "label": "Target Position",
+   "split": "OOD",
+   "rates": {
+    "dm05": 50.0,
+    "pi05": 50.0,
+    "pyrua_lean": 90.0,
+    "tinyastral": 90.0
+   },
+   "counts": {
+    "dm05": [
+     5,
+     10
+    ],
+    "pi05": [
+     5,
+     10
+    ],
+    "pyrua_lean": [
+     9,
+     10
+    ],
+    "tinyastral": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "label": "Object Height",
+   "split": "OOD",
+   "rates": {
+    "dm05": 0.0,
+    "pi05": 50.0,
+    "pyrua_lean": 40.0,
+    "tinyastral": 80.0
+   },
+   "counts": {
+    "dm05": [
+     0,
+     10
+    ],
+    "pi05": [
+     5,
+     10
+    ],
+    "pyrua_lean": [
+     4,
+     10
+    ],
+    "tinyastral": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "label": "Target Object",
+   "split": "OOD",
+   "rates": {
+    "dm05": 10.0,
+    "pi05": 30.0,
+    "pyrua_lean": 80.0,
+    "tinyastral": 70.0
+   },
+   "counts": {
+    "dm05": [
+     1,
+     10
+    ],
+    "pi05": [
+     3,
+     10
+    ],
+    "pyrua_lean": [
+     8,
+     10
+    ],
+    "tinyastral": [
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "label": "Task Composition",
+   "split": "OOD",
+   "rates": {
+    "dm05": 10.0,
+    "pi05": 0.0,
+    "pyrua_lean": 90.0,
+    "tinyastral": 80.0
+   },
+   "counts": {
+    "dm05": [
+     1,
+     10
+    ],
+    "pi05": [
+     0,
+     10
+    ],
+    "pyrua_lean": [
+     9,
+     10
+    ],
+    "tinyastral": [
+     8,
+     10
+    ]
+   }
+  }
+ ],
+ "setups": [
+  {
+   "setup": "Blue ball",
+   "category": "blue-ball",
+   "split": "ID",
+   "suite": "Pick and Place",
+   "prompt": "P1",
+   "criterion": "Inside box",
+   "n": 10,
+   "rates": {
+    "dm05": 60.0,
+    "pi05": 70.0,
+    "pyrua_lean": 100.0,
+    "tinyastral": 80.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "blue-ball-1-dm05",
+     "outcome": "success"
+    },
+    "pi05": {
+     "media": "blue-ball-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "blue-ball-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "blue-ball-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "blue-ball-1-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "blue-ball-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "blue-ball-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "blue-ball-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "blue-ball-2-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "blue-ball-2-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "blue-ball-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "blue-ball-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "blue-ball-3-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "blue-ball-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "blue-ball-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "blue-ball-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Pink ball",
+   "category": "pink-ball",
+   "split": "ID",
+   "suite": "Pick and Place",
+   "prompt": "P1",
+   "criterion": "Inside box",
+   "n": 10,
+   "rates": {
+    "dm05": 50.0,
+    "pi05": 70.0,
+    "pyrua_lean": 70.0,
+    "tinyastral": 80.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "pink-ball-1-dm05",
+     "outcome": "success"
+    },
+    "pi05": {
+     "media": "pink-ball-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "pink-ball-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "pink-ball-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "pink-ball-1-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "pink-ball-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "pink-ball-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pink-ball-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "pink-ball-2-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "pink-ball-2-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "pink-ball-2-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "pink-ball-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "pink-ball-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-ball-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pink-ball-3-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "pink-ball-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Blue tape",
+   "category": "blue-tape",
+   "split": "ID",
+   "suite": "Pushing",
+   "prompt": "P2",
+   "criterion": "Touches cup",
+   "n": 10,
+   "rates": {
+    "dm05": 30.0,
+    "pi05": 70.0,
+    "pyrua_lean": 70.0,
+    "tinyastral": 80.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "blue-tape-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "blue-tape-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "blue-tape-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "blue-tape-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "blue-tape-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "blue-tape-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "blue-tape-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "blue-tape-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "blue-tape-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "blue-tape-2-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "blue-tape-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "blue-tape-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "blue-tape-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "blue-tape-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "blue-tape-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "blue-tape-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Brown tape",
+   "category": "brown-tape",
+   "split": "ID",
+   "suite": "Pushing",
+   "prompt": "P2",
+   "criterion": "Touches cup",
+   "n": 10,
+   "rates": {
+    "dm05": 20.0,
+    "pi05": 30.0,
+    "pyrua_lean": 80.0,
+    "tinyastral": 90.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "brown-tape-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "brown-tape-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "brown-tape-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "brown-tape-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "brown-tape-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "brown-tape-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "brown-tape-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "brown-tape-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "brown-tape-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "brown-tape-2-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "brown-tape-2-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "brown-tape-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "brown-tape-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "brown-tape-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "brown-tape-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "brown-tape-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Box switching",
+   "category": "blue-ball-ood-01",
+   "split": "OOD",
+   "suite": "Target Position",
+   "prompt": "P1",
+   "criterion": "Inside box",
+   "n": 5,
+   "rates": {
+    "dm05": 40.0,
+    "pi05": 40.0,
+    "pyrua_lean": 80.0,
+    "tinyastral": 100.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "box-switching-1-dm05",
+     "outcome": "success"
+    },
+    "pi05": {
+     "media": "box-switching-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "box-switching-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "box-switching-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "box-switching-1-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "box-switching-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "box-switching-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "box-switching-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "box-switching-2-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "box-switching-2-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "box-switching-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "box-switching-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "box-switching-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "box-switching-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "box-switching-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "box-switching-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Cup switching",
+   "category": "brown-tape-ood-01",
+   "split": "OOD",
+   "suite": "Target Position",
+   "prompt": "P2",
+   "criterion": "Touches cup",
+   "n": 5,
+   "rates": {
+    "dm05": 60.0,
+    "pi05": 60.0,
+    "pyrua_lean": 100.0,
+    "tinyastral": 80.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "cup-switching-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "cup-switching-1-pi05",
+     "outcome": "failure"
+    },
+    "pyrua_lean": {
+     "media": "cup-switching-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "cup-switching-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "cup-switching-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "cup-switching-1-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "cup-switching-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "cup-switching-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "cup-switching-2-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "cup-switching-2-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "cup-switching-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "cup-switching-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "cup-switching-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "cup-switching-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "cup-switching-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "cup-switching-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Pink box height",
+   "category": "pink-ball-ood-01",
+   "split": "OOD",
+   "suite": "Object Height",
+   "prompt": "P1",
+   "criterion": "Inside box",
+   "n": 5,
+   "rates": {
+    "dm05": 0.0,
+    "pi05": 40.0,
+    "pyrua_lean": 40.0,
+    "tinyastral": 80.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "pink-box-height-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "pink-box-height-1-pi05",
+     "outcome": "failure"
+    },
+    "pyrua_lean": {
+     "media": "pink-box-height-1-pyrua_lean",
+     "outcome": "failure"
+    },
+    "tinyastral": {
+     "media": "pink-box-height-1-tinyastral",
+     "outcome": "failure"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "pink-box-height-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-box-height-1-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pink-box-height-1-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "pink-box-height-1-tinyastral",
+       "outcome": "failure"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "pink-box-height-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-box-height-2-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pink-box-height-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pink-box-height-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "pink-box-height-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-box-height-3-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "pink-box-height-3-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "pink-box-height-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Pink ball height",
+   "category": "pink-ball-ood-02",
+   "split": "OOD",
+   "suite": "Object Height",
+   "prompt": "P1",
+   "criterion": "Inside box",
+   "n": 5,
+   "rates": {
+    "dm05": 0.0,
+    "pi05": 60.0,
+    "pyrua_lean": 40.0,
+    "tinyastral": 80.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "pink-ball-height-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "pink-ball-height-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "pink-ball-height-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "pink-ball-height-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "pink-ball-height-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-ball-height-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "pink-ball-height-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pink-ball-height-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "pink-ball-height-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-ball-height-2-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "pink-ball-height-2-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "pink-ball-height-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "pink-ball-height-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pink-ball-height-3-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "pink-ball-height-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pink-ball-height-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Goal change: box → tape",
+   "category": "blue-ball-ood-02",
+   "split": "OOD",
+   "suite": "Target Object",
+   "prompt": "P3",
+   "criterion": "Inside tape",
+   "n": 5,
+   "rates": {
+    "dm05": 0.0,
+    "pi05": 40.0,
+    "pyrua_lean": 80.0,
+    "tinyastral": 100.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "goal-change-box-to-tape-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "goal-change-box-to-tape-1-pi05",
+     "outcome": "failure"
+    },
+    "pyrua_lean": {
+     "media": "goal-change-box-to-tape-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "goal-change-box-to-tape-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "goal-change-box-to-tape-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "goal-change-box-to-tape-1-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "goal-change-box-to-tape-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "goal-change-box-to-tape-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "goal-change-box-to-tape-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "goal-change-box-to-tape-2-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "goal-change-box-to-tape-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "goal-change-box-to-tape-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "goal-change-box-to-tape-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "goal-change-box-to-tape-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "goal-change-box-to-tape-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "goal-change-box-to-tape-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Goal change: cup → ball",
+   "category": "blue-tape-ood-01",
+   "split": "OOD",
+   "suite": "Target Object",
+   "prompt": "P4",
+   "criterion": "Touches ball",
+   "n": 5,
+   "rates": {
+    "dm05": 20.0,
+    "pi05": 20.0,
+    "pyrua_lean": 80.0,
+    "tinyastral": 40.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "goal-change-cup-to-ball-1-dm05",
+     "outcome": "success"
+    },
+    "pi05": {
+     "media": "goal-change-cup-to-ball-1-pi05",
+     "outcome": "success"
+    },
+    "pyrua_lean": {
+     "media": "goal-change-cup-to-ball-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "goal-change-cup-to-ball-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "goal-change-cup-to-ball-1-dm05",
+       "outcome": "success"
+      },
+      "pi05": {
+       "media": "goal-change-cup-to-ball-1-pi05",
+       "outcome": "success"
+      },
+      "pyrua_lean": {
+       "media": "goal-change-cup-to-ball-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "goal-change-cup-to-ball-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "goal-change-cup-to-ball-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "goal-change-cup-to-ball-2-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "goal-change-cup-to-ball-2-pyrua_lean",
+       "outcome": "failure"
+      },
+      "tinyastral": {
+       "media": "goal-change-cup-to-ball-2-tinyastral",
+       "outcome": "failure"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "goal-change-cup-to-ball-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "goal-change-cup-to-ball-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "goal-change-cup-to-ball-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "goal-change-cup-to-ball-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Pushing cup (blue)",
+   "category": "blue-cup-ood-01",
+   "split": "OOD",
+   "suite": "Task Composition",
+   "prompt": "P5",
+   "criterion": "Touches tape",
+   "n": 5,
+   "rates": {
+    "dm05": 0.0,
+    "pi05": 0.0,
+    "pyrua_lean": 80.0,
+    "tinyastral": 100.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "pushing-cup-blue-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "pushing-cup-blue-1-pi05",
+     "outcome": "failure"
+    },
+    "pyrua_lean": {
+     "media": "pushing-cup-blue-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "pushing-cup-blue-1-tinyastral",
+     "outcome": "success"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "pushing-cup-blue-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pushing-cup-blue-1-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pushing-cup-blue-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pushing-cup-blue-1-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "pushing-cup-blue-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pushing-cup-blue-2-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pushing-cup-blue-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pushing-cup-blue-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "pushing-cup-blue-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pushing-cup-blue-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pushing-cup-blue-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pushing-cup-blue-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "setup": "Pushing cup (brown)",
+   "category": "brown-cup-ood-01",
+   "split": "OOD",
+   "suite": "Task Composition",
+   "prompt": "P5",
+   "criterion": "Touches tape",
+   "n": 5,
+   "rates": {
+    "dm05": 20.0,
+    "pi05": 0.0,
+    "pyrua_lean": 100.0,
+    "tinyastral": 60.0
+   },
+   "runs": {
+    "dm05": {
+     "media": "pushing-cup-brown-1-dm05",
+     "outcome": "failure"
+    },
+    "pi05": {
+     "media": "pushing-cup-brown-1-pi05",
+     "outcome": "failure"
+    },
+    "pyrua_lean": {
+     "media": "pushing-cup-brown-1-pyrua_lean",
+     "outcome": "success"
+    },
+    "tinyastral": {
+     "media": "pushing-cup-brown-1-tinyastral",
+     "outcome": "failure"
+    }
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "runs": {
+      "dm05": {
+       "media": "pushing-cup-brown-1-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pushing-cup-brown-1-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pushing-cup-brown-1-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pushing-cup-brown-1-tinyastral",
+       "outcome": "failure"
+      }
+     }
+    },
+    {
+     "episode": 2,
+     "runs": {
+      "dm05": {
+       "media": "pushing-cup-brown-2-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pushing-cup-brown-2-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pushing-cup-brown-2-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pushing-cup-brown-2-tinyastral",
+       "outcome": "success"
+      }
+     }
+    },
+    {
+     "episode": 3,
+     "runs": {
+      "dm05": {
+       "media": "pushing-cup-brown-3-dm05",
+       "outcome": "failure"
+      },
+      "pi05": {
+       "media": "pushing-cup-brown-3-pi05",
+       "outcome": "failure"
+      },
+      "pyrua_lean": {
+       "media": "pushing-cup-brown-3-pyrua_lean",
+       "outcome": "success"
+      },
+      "tinyastral": {
+       "media": "pushing-cup-brown-3-tinyastral",
+       "outcome": "success"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "id_avg": {
+  "dm05": [
+   16,
+   40
+  ],
+  "pi05": [
+   24,
+   40
+  ],
+  "pyrua_lean": [
+   32,
+   40
+  ],
+  "tinyastral": [
+   33,
+   40
+  ]
+ },
+ "ood_avg": {
+  "dm05": [
+   7,
+   40
+  ],
+  "pi05": [
+   13,
+   40
+  ],
+  "pyrua_lean": [
+   30,
+   40
+  ],
+  "tinyastral": [
+   32,
+   40
+  ]
+ },
+ "overall": {
+  "dm05": [
+   23,
+   80
+  ],
+  "pi05": [
+   37,
+   80
+  ],
+  "pyrua_lean": [
+   62,
+   80
+  ],
+  "tinyastral": [
+   65,
+   80
+  ]
+ },
+ "fig5": {
+  "local": "data/dash/real_01_960.mp4"
+ }
+}

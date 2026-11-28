@@ -1956,5 +1956,58 @@
     "kind": "intro"
    }
   ]
+ },
+ {
+  "id": "real_recovery",
+  "type": "recovery",
+  "benchmark": "Real robot",
+  "title": "The ball slips out; the model re-grasps it",
+  "outcome": "success",
+  "duration": 75.47,
+  "file": "real_recovery.mp4",
+  "file_960": "real_recovery_960.mp4",
+  "video": "data/dash/real_recovery.mp4",
+  "video_960": "data/dash/real_recovery_960.mp4",
+  "poster": "data/dash/real_recovery.jpg",
+  "chapters": [
+   {
+    "label": "1 · locate",
+    "t": 0.0,
+    "kind": "step"
+   },
+   {
+    "label": "2 · locate",
+    "t": 9.89,
+    "kind": "step"
+   },
+   {
+    "label": "3 · grasp",
+    "t": 21.29,
+    "kind": "step"
+   },
+   {
+    "label": "4 · place ★ fails",
+    "t": 30.45,
+    "kind": "fail",
+    "note": "The ball slips out of the gripper on the way and lands on the table; place returns OFF_TARGET (the ball is about 22 cm from the target)."
+   },
+   {
+    "label": "5 · re-grasp",
+    "t": 44.58,
+    "kind": "good",
+    "note": "The model reads the failed result and decides to grasp the ball again."
+   },
+   {
+    "label": "6 · place",
+    "t": 57.26,
+    "kind": "good",
+    "note": "The ball ends in the raised pink box; the operator stops the run (human-judged success)."
+   },
+   {
+    "label": "Summary",
+    "t": 68.97,
+    "kind": "intro"
+   }
+  ]
  }
 ]

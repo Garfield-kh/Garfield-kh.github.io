@@ -348,8 +348,154 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(tick); });
   }
 
+  const RR = { v: 3 }, REC = { v: 3 };   // playback speed of the episode player and of the recovery video
+  let RR_SPEED = 3;
+  const SPEEDS = [1, 2, 3, 5];
+  function speedBar(el, getVids, st = RR) {
+    el.innerHTML = SPEEDS.map((x) => `<button type="button" data-s="${x}" class="${x === st.v ? "on" : ""}">${x}×</button>`).join("");
+    el.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      st.v = +b.dataset.s; if (st === RR) RR_SPEED = st.v;
+      $$("button", el).forEach((x) => x.classList.toggle("on", x === b));
+      getVids().forEach((v) => { v.defaultPlaybackRate = st.v; v.playbackRate = st.v; });
+    });
+  }
+  /* =================== ③ real robot (paper evaluation; data/realrobot/realrobot.json) =================== */
+  const OUT = (o) => (o === "success" ? `<span class="rr-badge ok">✓ success</span>` : `<span class="rr-badge fail">✗ failure</span>`);
+  function rrCell(label, run) {
+    const src = `media/real/${run.media}.mp4?v=1124a`;
+    const d = document.createElement("div");
+    d.className = "rr-cell";
+    d.innerHTML = `<div class="rr-name">${label}</div><div class="rr-media">${OUT(run.outcome)}
+      <video muted playsinline preload="metadata" src="${esc(src)}"></video>
+      <div class="rr-ph" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+        <span>Video unavailable</span></div></div>`;
+    const v = d.querySelector("video"), ph = d.querySelector(".rr-ph");
+    v.addEventListener("error", () => { v.hidden = true; ph.hidden = false; v.dataset.missing = "1"; });
+    return d;
+  }
+  // a row of slots that play in sync (same absolute time from the start of each recording)
+  function rrSyncRow(cellsEl, ctrlEl) {
+    const vids = () => $$("video", cellsEl).filter((v) => !v.dataset.missing);
+    const btn = ctrlEl.querySelector(".dp-btn"), rng = ctrlEl.querySelector("input"), tm = ctrlEl.querySelector(".rr-time");
+    const maxDur = () => Math.max(1, ...vids().map((v) => (isFinite(v.duration) ? v.duration : 0)));
+    let playing = false;
+    const upd = () => { const vs = vids(); const t = vs.length ? Math.max(...vs.map((v) => v.currentTime)) : 0; rng.value = (t / maxDur()) * 1000; tm.textContent = `${fmtT(t)} / ${fmtT(maxDur())}`; };
+    const play = () => { const vs = vids(); if (!vs.length) return; const t = Math.max(...vs.map((v) => v.currentTime)); vs.forEach((v) => { if (t < v.duration) v.currentTime = t; v.playbackRate = RR_SPEED; v.play().catch(() => {}); }); playing = true; btn.innerHTML = ICON.pause; };
+    const pause = () => { vids().forEach((v) => v.pause()); playing = false; btn.innerHTML = ICON.play; };
+    btn.addEventListener("click", () => (playing ? pause() : play()));
+    cellsEl.addEventListener("click", (ev) => { if (ev.target.closest(".rr-media")) (playing ? pause() : play()); });
+    rng.addEventListener("input", () => { const t = (rng.value / 1000) * maxDur(); vids().forEach((v) => { v.currentTime = Math.min(t, Math.max(0, (v.duration || 0) - 0.05)); }); upd(); });
+    cellsEl.addEventListener("timeupdate", upd, true);
+    cellsEl.addEventListener("loadedmetadata", (ev) => { ev.target.defaultPlaybackRate = RR_SPEED; ev.target.playbackRate = RR_SPEED; upd(); }, true);
+    speedBar(ctrlEl.querySelector(".rr-spd"), vids);
+    cellsEl.addEventListener("ended", () => { if (vids().every((v) => v.ended || v.paused)) pause(); }, true);
+  }
+  function rrRow(box, title, meta, runs, labels) {
+    const row = document.createElement("div");
+    row.className = "rr-row";
+    row.innerHTML = `<div class="rr-row-h"><b>${title}</b><span class="rr-meta">${meta}</span></div><div class="rr-cells${runs.length === 3 ? " n3" : ""}"></div>
+      <div class="rr-ctrl"><button class="dp-btn" type="button" aria-label="Play / pause all">${ICON.play}</button><input type="range" min="0" max="1000" value="0" aria-label="Seek all"><span class="rr-time">0:00 / 0:00</span><span class="rr-spd-l">Speed</span><span class="rr-spd"></span></div>`;
+    const cells = row.querySelector(".rr-cells");
+    runs.forEach((r, i) => cells.appendChild(rrCell(labels[i], r)));
+    box.appendChild(row);
+    rrSyncRow(cells, row.querySelector(".rr-ctrl"));
+  }
+  async function renderRealEval(index) {
+    const d = await getJSON("data/realrobot/realrobot.json?v=1124b");
+    if (!d) return;
+    const M = d.models.map((m) => m.id), L = Object.fromEntries(d.models.map((m) => [m.id, m.label]));
+    const pct = (a) => Math.round((1000 * a[0]) / a[1]) / 10;
+    const best = (vals) => Math.max(...vals);
+    let html = `<thead><tr><th class="left">Setup</th><th>Prompt</th>${M.map((m) => `<th>${m === "pi05" ? "π<sub>0.5</sub>" : esc(L[m].replace(" (GPT-6 Astra)", ""))}</th>`).join("")}</tr></thead><tbody>`;
+    let grp = "";
+    d.setups.forEach((s) => {
+      const g = `${s.split}: ${s.suite}`;
+      if (g !== grp) { grp = g; html += `<tr class="row-group"><td colspan="${2 + M.length}">${esc(g)}</td></tr>`; }
+      const vals = M.map((m) => s.rates[m]), b = best(vals);
+      html += `<tr><td class="left">${esc(s.setup)}</td><td>${esc(s.prompt)}</td>${vals.map((v) => `<td class="num${v === b ? " best" : ""}">${+v.toFixed(1)}</td>`).join("")}</tr>`;
+    });
+    const avgRow = (lbl, obj) => { const vals = M.map((m) => pct(obj[m])), b = best(vals); return `<tr class="rr-avg"><td class="left" colspan="2">${lbl}</td>${vals.map((v) => `<td class="num${v === b ? " best" : ""}">${v}</td>`).join("")}</tr>`; };
+    html += avgRow("ID average (40 episodes)", d.id_avg) + avgRow("OOD average (40 episodes)", d.ood_avg) + avgRow("Overall (80 episodes)", d.overall) + `</tbody>`;
+    if ($("#rr-table")) $("#rr-table").innerHTML = html;
+    const mkPlayer = (grid, d) => {
+      // one player + a selector (ID / OOD setups) instead of 12 stacked rows; examples are numbered 1..n, no episode ids
+      grid.className = "rr-player";
+      grid.innerHTML = `<nav class="rr-pick" aria-label="Choose a setup"></nav><div class="rr-stage"></div>`;
+      const pick = $(".rr-pick", grid), stage = $(".rr-stage", grid);
+      let curK = 0, curX = 0;
+      const show = (k, x = 0) => {
+        $$("video", stage).forEach((v) => v.pause());
+        stage.innerHTML = "";
+        const s = d.setups[k];
+        const eps = s.episodes && s.episodes.length ? s.episodes : [{ runs: s.runs }];
+        const e = eps[x] || eps[0];
+        curK = k; curX = x;
+        rrRow(stage, esc(s.setup), `${esc(s.split)} · ${esc(s.suite)}`, M.map((m) => e.runs[m]), M.map((m) => `${esc(L[m])} <small>${+s.rates[m].toFixed(1)}% on this setup</small>`));
+        const row = stage.lastElementChild;
+        const PROMPTS = { P1: "Put the object into the box with the matching color.", P2: "Push the tape until it touches the cup with the matching color.", P3: "Put the object inside the tape roll with the matching color.", P4: "Push the tape until it touches the ball with the matching color.", P5: "Push the cup until it touches the tape with the matching color." };
+        if (PROMPTS[s.prompt]) { const q = document.createElement("div"); q.className = "rr-prompt"; q.textContent = `Prompt: “${PROMPTS[s.prompt]}”`; row.insertBefore(q, row.children[1]); }
+        if (eps.length > 1) {
+          const bar = document.createElement("div"); bar.className = "rr-eps";
+          bar.innerHTML = `<span class="rr-eps-l">Example</span>` + eps.map((_, i) => `<button type="button" data-x="${i}" class="${i === x ? "on" : ""}">${i + 1}</button>`).join("");
+          bar.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) show(k, +b.dataset.x); });
+          row.insertBefore(bar, row.children[1]);
+        }
+        if (M.some((m) => e.runs[m] && e.runs[m].snap)) { const n = document.createElement("p"); n.className = "muted rr-note"; n.textContent = "No continuous video was saved for one attempt in this example; its cell shows the model-input snapshots, and the outcome was recorded by the operator."; row.appendChild(n); }
+        $$("button", pick).forEach((b) => b.classList.toggle("on", +b.dataset.k === k));
+      };
+      const groups = [["In-distribution", (s) => s.split === "ID"], ["Out-of-distribution", (s) => s.split !== "ID"]];
+      groups.forEach(([title, f]) => {
+        const g = document.createElement("div"); g.className = "rr-pick-g";
+        g.innerHTML = `<div class="rr-pick-t">${title}</div>`;
+        d.setups.forEach((s, k) => {
+          if (!f(s)) return;
+          const b = document.createElement("button"); b.type = "button"; b.dataset.k = k;
+          b.innerHTML = `<span>${esc(s.setup)}</span><small>${esc(s.suite)}</small>`;
+          b.addEventListener("click", () => show(k)); g.appendChild(b);
+        });
+        pick.appendChild(g);
+      });
+      show(0);
+    };
+    mkPlayer($("#rr-grid"), d);
+    const e5 = index.find((e) => e.type === "fig5");
+    if (e5 && $("#rr-fig5")) DP($("#rr-fig5"), e5, { caption: "TinyAstral-4B, harness H*, closed loop on the SO-ARM101 (dashboard render of the original run).", onMissing: () => $("#rr-fig5").appendChild(soonBox("Fig. 5 run", "Video to be added")) });
+  }
+
   /* =================== ③ real robot =================== */
   const REAL_CAPTION_FALLBACK = "TinyAstral-4B closed loop on a real arm.";
+  // 11-28: one gallery for both robots. SO-ARM101 episodes use the chaptered DP player (unchanged);
+  // the AgileX Piper recordings use a plain <video> that plays at 2x by default with a 1x/2x toggle.
+  const PIPER_NOTE = "AgileX Piper dual-arm with three RGB-D cameras (head and both wrists) and SAM3 segmentation. The model is unchanged, with no retraining. Bringing it up needed camera calibration (ChArUco hand-eye per arm, head camera, arm-to-arm, table plane) and a thin tool layer that maps the model's tool calls (locate, grasp, place, verify, home, done) to Piper motions, including handover between arms through the table when one arm cannot reach. Arm motion is fast-forwarded in the recordings.";
+  // one chapter per model tool call; t = first output frame of that call / 30 fps (from the render timeline)
+  const PIPER_CHAPS = {"live13_bothleft": {"chapters": [{"t": 0.0, "label": "1 · grasp pink block", "note": "right arm"}, {"t": 44.2, "label": "2 · place pink block", "note": "right arm"}, {"t": 52.667, "label": "3 · place pink block", "note": "right arm"}, {"t": 78.4, "label": "4 · home", "note": "right arm"}, {"t": 87.567, "label": "5 · grasp pink block", "note": "left arm"}, {"t": 115.0, "label": "6 · place pink block", "note": "left arm"}, {"t": 142.2, "label": "7 · grasp green block", "note": "left arm"}, {"t": 170.033, "label": "8 · place green block", "note": "left arm"}, {"t": 202.933, "label": "9 · verify"}, {"t": 214.467, "label": "10 · done"}], "duration": 221.867}, "live11b_crosssort": {"chapters": [{"t": 0.0, "label": "1 · grasp green block", "note": "left arm"}, {"t": 43.333, "label": "2 · place green block", "note": "left arm"}, {"t": 52.4, "label": "3 · place green block", "note": "left arm"}, {"t": 71.933, "label": "4 · move", "note": "left arm"}, {"t": 80.633, "label": "5 · handover green block"}, {"t": 124.733, "label": "6 · place green block", "note": "right arm"}, {"t": 133.633, "label": "7 · locate"}, {"t": 146.2, "label": "8 · place green block", "note": "right arm"}, {"t": 160.733, "label": "9 · handover green block"}, {"t": 223.567, "label": "10 · place green block", "note": "left arm"}, {"t": 246.967, "label": "11 · grasp green block", "note": "right arm"}, {"t": 257.267, "label": "12 · home", "note": "left arm"}, {"t": 269.233, "label": "13 · grasp pink block", "note": "right arm"}, {"t": 318.667, "label": "14 · place pink block", "note": "right arm"}, {"t": 331.0, "label": "15 · handover pink block"}, {"t": 392.233, "label": "16 · place pink block", "note": "left arm"}, {"t": 425.433, "label": "17 · grasp green block", "note": "right arm"}, {"t": 458.2, "label": "18 · place green block", "note": "right arm"}, {"t": 490.033, "label": "19 · done"}, {"t": 499.0, "label": "20 · done"}], "duration": 509.2}, "run2_orange_black_plate": {"chapters": [{"t": 0.0, "label": "1 · grasp orange", "note": "right arm"}, {"t": 37.933, "label": "2 · place orange", "note": "right arm"}, {"t": 68.133, "label": "3 · done"}], "duration": 75.133}, "run4_pink_block": {"chapters": [{"t": 0.0, "label": "1 · locate"}, {"t": 7.467, "label": "2 · grasp pink block", "note": "left arm"}, {"t": 52.233, "label": "3 · place pink block", "note": "left arm"}, {"t": 82.467, "label": "4 · verify"}, {"t": 91.3, "label": "5 · home", "note": "left arm"}, {"t": 103.3, "label": "6 · done"}], "duration": 116.6}};
+  const PIPER = [
+    { id: "piper_bothleft", title: "Both blocks onto the purple plate", task: "Move both blocks onto the purple plate.", note: "One handover through the table", file: "live13_bothleft", duration: 221.9 },
+    { id: "piper_crosssort", title: "Cross sort, three handovers", task: "Put the green block on the black plate and the pink block on the purple plate.", note: "Three handovers through the table", file: "live11b_crosssort", duration: 509.2 },
+    { id: "piper_orange", title: "Orange onto the black plate", task: "Put the orange on the black plate.", note: "Single arm", file: "run2_orange_black_plate", duration: 75.1 },
+    { id: "piper_pink", title: "Pink block next to the orange", task: "Take a pink block off the purple plate and put it on the table next to the orange.", note: "Single arm", file: "run4_pink_block", duration: 116.6 },
+  ].map((e) => normEntry({ ...e, ...PIPER_CHAPS[e.file], type: "piper", _base: "media/piper/", poster: `${e.file}.jpg`, video: `${e.file}.mp4?v=1128a`, video_960: `${e.file}.mp4?v=1128a` }));
+  const REC_CAPTION = "Pink box height (OOD), TinyAstral-4B on the SO-ARM101: the ball slips out of the gripper, <code>place</code> reports <code>OFF_TARGET</code>, and the model decides to grasp it again. Rendered from the run log: camera views, the model's reasoning, each tool call and its result; model thinking is shown at reading speed, arm motion is fast-forwarded.";
+  function piperPlayer(container, e) {
+    const api = DP(container, e, { caption: `&ldquo;${esc(e.task)}&rdquo; ${esc(e.note)}. ${esc(PIPER_NOTE)}` });
+    const v = api.video, ctrl = api.el.querySelector(".dp-ctrl");
+    let rate = 2;
+    const apply = () => { v.defaultPlaybackRate = rate; v.playbackRate = rate; };
+    apply();
+    v.addEventListener("loadedmetadata", apply);
+    v.addEventListener("play", apply);
+    if (ctrl) {
+      ctrl.insertAdjacentHTML("beforeend", `<span class="rr-spd-l">Speed</span><span class="pp-spd rr-spd" role="group" aria-label="Playback speed"><button type="button" data-s="1">1&times;</button><button type="button" data-s="2" class="on">2&times;</button></span>`);
+      const bar = ctrl.querySelector(".pp-spd");
+      bar.addEventListener("click", (ev) => {
+        const b = ev.target.closest("button"); if (!b) return;
+        rate = +b.dataset.s; apply();
+        $$("button", bar).forEach((x) => x.classList.toggle("on", x === b));
+      });
+    }
+    return api;
+  }
   function renderReal(index) {
     const main = $("#real-main"), cards = $("#real-cards");
     let reals = index.filter((e) => e.type === "real");
@@ -358,21 +504,51 @@
       return;
     }
     reals = reals.filter((e) => !e.soon);   // only finished episodes; no "Coming soon" placeholders
-    const playable = reals;
-    cards.style.setProperty("--ncards", Math.max(1, reals.length));
+    const rec = index.find((e) => e.type === "recovery");
+    const items = [...PIPER, ...reals, ...(rec ? [{ ...rec, title: "Recovery: the ball slips, the model re-grasps", caption: REC_CAPTION }] : [])];   // 11-28: Piper first
     let player = null;
     const select = (e) => {
       cards.querySelectorAll(".rcard").forEach((c) => c.setAttribute("aria-selected", c.dataset.id === e.id));
       if (player) player.destroy();
       main.innerHTML = "";
-      player = DP(main, e, { caption: esc(e.caption || REAL_CAPTION_FALLBACK), onMissing: () => main.appendChild(soonBox(e.title, "Video coming soon")),
-        onEnded: playable.length > 1 ? () => select(playable[(playable.indexOf(e) + 1) % playable.length]) : null });
+      if (e.type === "piper") { player = piperPlayer(main, e); return; }
+      // the two SO-ARM101 demos still hand over to each other when one ends (as before); the recovery episode loops (as before)
+      player = DP(main, e, { caption: e.type === "recovery" ? e.caption : esc(e.caption || REAL_CAPTION_FALLBACK), onMissing: () => main.appendChild(soonBox(e.title, "Video coming soon")),
+        onEnded: e.type === "real" && reals.length > 1 ? () => select(reals[(reals.indexOf(e) + 1) % reals.length]) : null });
     };
-    cards.innerHTML = reals.map((e) => e.soon
-      ? `<div class="rcard soon" data-id="${esc(e.id)}"><div class="rsoon-img">Coming soon</div><div><b>${esc(e.title || "New real-robot episode")}</b><small>Coming soon</small></div></div>`
-      : `<button type="button" class="rcard" role="tab" data-id="${esc(e.id)}"><img src="${esc(e.poster || "")}" alt="" loading="lazy"><div><b>${esc(e.title)}</b><small>${e.duration ? fmtT(e.duration) + " · " : ""}${e.chapters.length} chapters</small></div></button>`).join("");
-    cards.querySelectorAll("button.rcard").forEach((b) => b.addEventListener("click", () => select(playable.find((x) => x.id === b.dataset.id))));
-    if (playable.length) select(playable[0]); else main.appendChild(soonBox("Real robot", "Coming soon"));
+    const tag = (e) => (e.type === "piper" ? `<span class="rtag piper">AgileX Piper dual-arm</span>` : `<span class="rtag">SO-ARM101</span>`);
+    const meta = (e) => (e.duration ? fmtT(e.duration) + " · " : "") + e.chapters.length + " chapters";
+    cards.innerHTML = items.map((e, k) => `<button type="button" class="rcard${k && (e.type === "piper") !== (items[k - 1].type === "piper") ? " grp-start" : ""}" role="tab" data-id="${esc(e.id)}" title="${esc(e.title)}"><img src="${esc(e.poster || "")}" alt="" loading="lazy"><div>${tag(e)}<b>${esc(e.title)}</b><small>${meta(e)}</small></div></button>`).join("");
+    cards.querySelectorAll("button.rcard").forEach((b) => b.addEventListener("click", () => select(items.find((x) => x.id === b.dataset.id))));
+    const nRobots = new Set(items.map((e) => (e.type === "piper" ? "piper" : "so101"))).size;
+    if ($("#gal-count")) $("#gal-count").textContent = `${items.length} episodes · ${nRobots} robots`;
+    const cardOf = (id) => cards.querySelector(`.rcard[data-id="${id}"]`);
+    const show = (c) => { if (c) cards.scrollTo({ left: c.offsetLeft - (cards.clientWidth - c.offsetWidth) / 2 }); };
+    // group chips jump to the first card of each robot
+    const nSo = items.filter((e) => e.type !== "piper").length, nPi = items.length - nSo;
+    if ($("#gal-groups")) {
+      $("#gal-groups").innerHTML = (nPi ? `<button type="button" class="gal-grp piper" data-g="piper">AgileX Piper dual-arm · ${nPi}</button>` : "") + `<button type="button" class="gal-grp" data-g="so">SO-ARM101 · ${nSo}</button>`;
+      $$(".gal-grp", $("#gal-groups")).forEach((b) => b.addEventListener("click", () => {
+        const e = items.find((x) => (b.dataset.g === "piper") === (x.type === "piper")); if (!e) return;
+        const c = cardOf(e.id); if (c) cards.scrollTo({ left: c.offsetLeft - 2 });
+      }));
+    }
+    // edge fades / arrow dimming follow the scroll position
+    const edges = () => { cards.classList.toggle("at-start", cards.scrollLeft < 4); cards.classList.toggle("at-end", cards.scrollLeft + cards.clientWidth > cards.scrollWidth - 4); };
+    cards.addEventListener("scroll", edges, { passive: true }); window.addEventListener("resize", edges); edges();
+    // prev / next arrows step through the episodes and keep the active card in view (horizontal scroll only, no page jump)
+    $$(".gal-arrow").forEach((a) => a.addEventListener("click", () => {
+      const cur = items.findIndex((x) => x.id === (cards.querySelector('.rcard[aria-selected="true"]') || {}).dataset?.id);
+      const nx = items[(Math.max(0, cur) + +a.dataset.d + items.length) % items.length];
+      select(nx); show(cardOf(nx.id));
+    }));
+    select(items[0]);
+  }
+  // 11-28: abstract is collapsed by default; open it when the page is reached via #abstract
+  function initAbstract() {
+    const d = $("#abstract-details"); if (!d) return;
+    const chk = () => { if (location.hash === "#abstract") d.open = true; };
+    chk(); window.addEventListener("hashchange", chk);
   }
 
   /* =================== ④ RSI curve (drawn with scroll) =================== */
@@ -850,10 +1026,11 @@
   }
 
   /* =================== boot =================== */
-  renderAuthors(); renderLinks("#links"); renderLinks("#links2"); renderBib(); countUp();
+  renderAuthors(); renderLinks("#links"); renderLinks("#links2"); renderBib(); countUp(); initAbstract();
   initHow(); renderCurve(); renderTable(); renderCost(); renderSize(); renderCaps();
   loadIndex().then((index) => {
     heroVideo(index.find((e) => e.type === "real" && !e.soon));
     renderReal(index); renderStories(index); renderBench(index);
+    renderRealEval(index);
   });
 })();

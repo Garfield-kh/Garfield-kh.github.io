@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11021805">
+<link rel="stylesheet" href="css/style.css?v=1128h">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
     <div class="navlinks" id="navlinks">
       <a href="#video" data-sec="video">Video</a>
       <a href="#how" data-sec="how">How it works</a>
-      <a href="#real" data-sec="real">Real robot</a>
+      <a href="#real" data-sec="real">Real robots</a>
       <a href="#rsi" data-sec="rsi">RSI</a>
       <a href="#benchmarks" data-sec="benchmarks">Benchmarks</a>
       <a href="#results" data-sec="results">Results</a>
@@ -257,23 +257,46 @@
 <!-- ABSTRACT (static text: readable without JavaScript, for readers and crawlers) -->
 <section id="abstract" class="sec abstract-sec">
   <div class="wide">
-    <div class="kicker">Abstract</div>
+    <details class="abs-det" id="abstract-details">
+    <summary><span class="kicker">Abstract</span><span class="abs-teaser">We improve the harness of a frozen ~180B teacher by recursive self-improvement, then distill it into a 4B student that runs in the same harness.</span><span class="abs-more" aria-hidden="true">Read abstract</span></summary>
     <p>Robot agents built on vision–language models depend on their <b>harness</b>: the tools, feedback, memory, and recovery logic around the planner. <b>TinyAstral</b> first freezes an open-weight ~180B teacher and improves only its harness through recursive self-improvement: frontier LLM agents propose edits, and each edit is kept only if it passes a paired statistical test. On RoboTwin this raises the teacher's success from 33.4% to 63.6%.</p>
     <p>We then distill the teacher's trajectories, including reasoning and failure recovery, into a <b>4B student</b> that replaces it in the same harness. The student reaches 62.8%, stays close to its teacher on three training benchmarks and to a 552B planner on three unseen ones, uses about one fifth of the teacher's accelerator time, and runs closed loop on a real SO-ARM101 arm served on Huawei Ascend Atlas A2.</p>
+    </details>
   </div>
 </section>
 
 <!-- ③ REAL ROBOT -->
 <section id="real" class="sec">
   <div class="wide sec-head">
-    <div class="kicker">Real robot</div>
-    <h2>TinyAstral-4B on a real arm, closed loop</h2>
+    <div class="kicker">Real robots</div>
+    <h2>Real robots</h2>
     <div class="npu-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z" fill="currentColor"/></svg>Served on Huawei Ascend Atlas A2</div>
-    <p class="lead">The same harness drives a real SO-ARM101 arm: the 4B planner, served on Huawei Ascend Atlas A2, sees the cameras, calls one tool at a time and reads each result. Below: sorting two balls into matching boxes, and stacking three tape rolls.</p>
+    <p class="lead">The same 4B model drives real arms in a closed loop: it sees the cameras, calls one tool at a time, reads each result and decides the next step. We tested it on an AgileX Piper dual-arm and on an SO-ARM101 arm.</p>
   </div>
   <div class="wide">
-    <div id="real-cards" class="real-cards" role="tablist" aria-label="Real-robot episodes"></div>
+    <h3 class="sub-h">Demonstrations</h3>
+    <p class="muted">Each card is one recorded episode, shown as an example, not a success rate. Batch results for the SO-ARM101 are in the evaluation below.</p>
+    <div class="gal-wrap">
+      <div class="gal-head"><span class="gal-count" id="gal-count"></span><span class="gal-groups" id="gal-groups"></span></div>
+      <div class="gal-strip">
+        <button type="button" class="gal-arrow prev" data-d="-1" aria-label="Previous episode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div id="real-cards" class="real-cards gal at-start" role="tablist" aria-label="Real-robot episodes"></div>
+        <button type="button" class="gal-arrow next" data-d="1" aria-label="Next episode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
     <div id="real-main" class="real-main"></div>
+
+    <h3 class="sub-h">Real-world evaluation: 80 episodes per model, ID and OOD</h3>
+    <p class="muted">Two tasks on the SO-ARM101: <i>Pick and Place</i> (balls into the matching box) and <i>Pushing</i> (tape rolls to the matching cup), with 40 in-distribution and 40 out-of-distribution episodes per model (target position, object height, target object, task composition). DM0.5 and π<sub>0.5</sub> are fine-tuned on 100 demonstrations per task; TinyAstral-4B and PyRUA-Lean (GPT-6 Astra) use none. A human evaluator scores every episode.</p>
+    <figure class="panel rr-fig">
+      <img src="assets/real_robot_results.jpg" alt="Success rates of DM0.5, pi0.5, PyRUA-Lean (GPT-6 Astra) and TinyAstral-4B on the real robot: overall 28.8, 46.3, 77.5, 81.3 percent; per-suite bars and the initial view of each setup." width="2400" height="1178" loading="lazy">
+      <figcaption><b>Real-world SO-ARM101 evaluation.</b> Success rates on Pick and Place and Pushing with variations in target position, object height, target object, and task composition. TinyAstral-4B (81.3%) achieves the highest overall success rate, ahead of PyRUA-Lean (GPT-6 Astra, 77.5%), π<sub>0.5</sub> (46.3%) and DM0.5 (28.8%).</figcaption>
+    </figure>
+
+    <h3 class="sub-h">Same episode, four models</h3>
+    <p class="muted">Pick a setup on the left: the four models start from the same initial layout. Three examples are shown per setup. The four videos play in sync (click any video or the play button); the badge shows the recorded outcome. The recordings are sped up 3× and play at a further 3× by default.</p>
+    <div id="rr-grid" class="rr-grid"></div>
+
   </div>
 </section>
 
@@ -371,6 +394,6 @@
 
 <script src="js/config.js?v=1102-data-link"></script>
 <script src="js/player.js?v=10301545"></script>
-<script src="js/main.js?v=1102-data-link"></script>
+<script src="js/main.js?v=1128h"></script>
 </body>
 </html>
