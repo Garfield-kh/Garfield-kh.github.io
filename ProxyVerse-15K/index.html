@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b1f27">
+<title>ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation</title>
+<meta name="description" content="ProxyVerse-15K pairs real-video clips with frame-aligned, editable 3D proxies across driving, outdoor and indoor scenes, built at scale through harness distillation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation">
+<meta property="og:description" content="ProxyVerse-15K pairs real-video clips with frame-aligned, editable 3D proxies across driving, outdoor and indoor scenes, built at scale through harness distillation.">
+<meta property="og:image" content="https://garfield-kh.github.io/ProxyVerse-15K/videos/proxyverse_overview_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garfield-kh.github.io/ProxyVerse-15K/videos/proxyverse_overview_poster.jpg">
+<meta property="og:url" content="https://garfield-kh.github.io/ProxyVerse-15K/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/chips.css">
+<link rel="stylesheet" href="assets/hd.css">
+<link rel="stylesheet" href="assets/hd-anim.css">
+<link rel="stylesheet" href="assets/ds3.css">
+<link rel="stylesheet" href="assets/arch.css">
+<link rel="stylesheet" href="assets/public.css">
+</head>
+<body class="soft">
+<header id="top" class="hero">
+  <div id="wall" class="wall"></div>
+  <div class="hero-title">
+    <p class="eyebrow">Project page</p>
+    <h1>ProxyVerse-15K</h1>
+    <p class="sub">Scaling Editable 3D Proxies for Real Video through Harness Distillation</p>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap">
+      <div class="pv-authors">
+        <p class="pv-names"><span class="pv-a">Kehong Gong<sup>1</sup></span> <span class="pv-a">Guanli Hou<sup>2</sup></span> <span class="pv-a">Xiaoxu Zheng<sup>1</sup></span> <span class="pv-a">Seunghun Lee<sup>1</sup></span> <span class="pv-a">Mingxi Xu<sup>2</sup></span> <span class="pv-a">Zhengyu Li<sup>2</sup></span><br class="pv-br"> <span class="pv-a">Daisheng Jin<sup>2</sup></span> <span class="pv-a">Yichen Zhou<sup>1</sup></span> <span class="pv-a">Weijia Wu<sup>2</sup></span> <span class="pv-a">Xiaoyu He<sup>2</sup></span> <span class="pv-a">Mingyuan Zhang<sup>2,*</sup></span> <span class="pv-a">Michael Bi Mi<sup>1</sup></span></p>
+        <p class="pv-affs"><span><sup>1</sup>Huawei Technologies Co., Ltd</span> <span><sup>2</sup>Huawei Noah Research Institute</span> <span class="pv-corr-in">* Corresponding author</span></p>
+        <div class="pv-links">
+        <span class="pv-btn is-disabled" aria-disabled="true" title="Coming soon">Paper</span>
+        <span class="pv-btn is-disabled" aria-disabled="true" title="Coming soon">arXiv</span>
+        <span class="pv-btn is-disabled" aria-disabled="true" title="Coming soon">Code</span>
+        <span class="pv-btn is-disabled" aria-disabled="true" title="Coming soon">Data</span>
+        <span class="pv-btn is-disabled" aria-disabled="true" title="Coming soon">Weights</span>
+        <a class="pv-btn" href="#overview">Video</a>
+        <a class="pv-btn" href="#bibtex">BibTeX</a>
+        </div>
+      </div>
+      <div id="stats" class="stats" aria-label="Dataset scale"></div>
+      <nav class="jump" aria-label="Sections">
+        <a href="#overview"><span>00</span>Video</a>
+        <a href="#dataset"><span>01</span>Dataset</a>
+        <a href="#pipeline"><span>02</span>How it is built</a>
+        <a href="#baselines"><span>03</span>Baselines</a>
+        <a href="#results"><span>04</span>Results</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="overview" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><span class="k">00</span>Overview video</p>
+      <h2>ProxyVerse-15K in three minutes.<br><span class="h2-sub" style="opacity:.8">Turn on sound for the music.</span></h2>
+    </div>
+    <video id="overview-video" src="videos/proxyverse_overview.mp4" poster="videos/proxyverse_overview_poster.jpg" controls playsinline preload="metadata" style="display:block;width:100%;height:auto;border-radius:6px;background:#000"></video>
+  </div>
+</section>
+
+<section id="dataset" class="ds3">
+  <div class="ds3-wrap">
+    <div class="ds3-head">
+      <p class="ds3-num"><span class="ds3-k">01</span>Dataset</p>
+      <h2>Real-video clips paired with frame-aligned 3D proxies, across three domains.</h2>
+    </div>
+    <div id="ds3-player" class="ds3-card">
+      <div class="ds3-bar"><div class="ds3-tabs" role="tablist"></div><div class="ds3-dots"></div></div>
+      <div class="ds3-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="hd" data-hd-theme="dark">
+  <div class="hd-wrap">
+    <div class="sec-head hd-sechead">
+      <p class="num"><span class="k">02</span>How it is built</p>
+      <h2>Harness distillation: spend the strong model on the system, not on every clip.</h2>
+    </div>
+    <div class="hd-flow" id="hd-flow"></div>
+  </div>
+</section>
+
+<section id="baselines" class="sec ar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><span class="k">03</span>Baselines</p>
+      <h2>Baselines for both directions<br><span class="h2-sub" style="opacity:.8">Proxy to video, and video to proxy.</span></h2>
+    </div>
+    <div id="ar-figs" class="ar-figs"></div>
+  </div>
+</section>
+
+<section id="results" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><span class="k">04</span>Results</p>
+      <h2>A bidirectional interface between video and proxy.</h2>
+    </div>
+    <nav id="res-jump" class="res-jump" aria-label="Results"></nav>
+    <div id="res-panel" class="res-slices"></div>
+  </div>
+</section>
+<section id="bibtex" class="sec pv-bib">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num">BibTeX</p>
+      <h2>Citation</h2>
+    </div>
+    <pre>@misc{gong2026proxyverse,
+  title         = {ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation},
+  author        = {Gong, Kehong and Hou, Guanli and Zheng, Xiaoxu and Lee, Seunghun and Xu, Mingxi and Li, Zhengyu and Jin, Daisheng and Zhou, Yichen and Wu, Weijia and He, Xiaoyu and Zhang, Mingyuan and Mi, Michael Bi},
+  howpublished  = {\url{https://garfield-kh.github.io/ProxyVerse-15K/}},
+  year          = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><p>All result videos are muted and loop; the overview video has sound.</p></div>
+</footer>
+
+<script src="assets/media.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/vsync.js"></script>
+<script src="assets/lazy.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/hd.js"></script>
+<script src="assets/hd-anim.js"></script>
+<script src="assets/ds3.js"></script>
+<script src="assets/arch.js"></script>
+<script src="assets/chips.js"></script>
+</body>
+</html>
