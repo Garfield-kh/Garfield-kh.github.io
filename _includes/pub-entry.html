@@ -19,15 +19,17 @@
   </div>
   <div class="pub-info">
     <div class="pub-title">
-      {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
+      {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% elsif post.titleurl %}<a href="{{ post.titleurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
     </div>
     {% if post.authors %}<div class="pub-authors">{{ post.authors }}</div>{% endif %}
-    <div class="pub-venue">{{ post.venue }}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}</div>
+    {% unless post.novenue %}<div class="pub-venue">{{ post.venue }}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}</div>{% endunless %}
     <div class="pub-links">
       {% if post.paperurl %}<a class="pub-link-paper" href="{{ post.paperurl }}">{% if post.paperurl contains 'arxiv' %}<i class="ai ai-arxiv" aria-hidden="true"></i>arXiv{% else %}<i class="fas fa-file-lines" aria-hidden="true"></i>Paper{% endif %}</a>{% endif %}
       {% if post.project %}<a class="pub-link-project" href="{{ post.project }}"><i class="fas fa-globe" aria-hidden="true"></i>Project</a>{% endif %}
       {% if post.demo %}<a class="pub-link-demo" href="{{ post.demo }}"><i class="fas fa-play" aria-hidden="true"></i>Demo</a>{% endif %}
       {% if post.code %}<a class="pub-link-code" href="{{ post.code }}"><i class="fab fa-github" aria-hidden="true"></i>Code</a>{% endif %}
+      {% if post.data %}<a class="pub-link-demo" href="{{ post.data }}"><i class="fas fa-database" aria-hidden="true"></i>Data</a>{% endif %}
+      {% if post.weights %}<a class="pub-link-slides" href="{{ post.weights }}"><i class="fas fa-cube" aria-hidden="true"></i>Weights</a>{% endif %}
       {% if post.slidesurl %}<a class="pub-link-slides" href="{{ post.slidesurl }}"><i class="fas fa-person-chalkboard" aria-hidden="true"></i>Slides</a>{% endif %}
       {% if post.bibtexurl %}<a class="pub-link-bibtex" href="{{ post.bibtexurl }}"><i class="fas fa-quote-right" aria-hidden="true"></i>Bibtex</a>{% endif %}
     </div>

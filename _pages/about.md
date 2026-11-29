@@ -24,6 +24,7 @@ My research interests:
 
 <div class="news" markdown="1">
 
+* **[2026]** *[ProxyVerse-15K](https://garfield-kh.github.io/ProxyVerse-15K/)* dataset, code and model weights released
 * **[2026]** *[TinyAstral](https://garfield-kh.github.io/TinyAstral/)* released on arXiv
 * **[2026]** *Fast-VLA* released on arXiv
 * **[2026]** *MoCapAnything V2* accepted to **SIGGRAPH Asia 2026** (ACM TOG)
