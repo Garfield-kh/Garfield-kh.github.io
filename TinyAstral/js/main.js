@@ -475,7 +475,7 @@
     { id: "piper_crosssort", title: "Cross sort, three handovers", task: "Put the green block on the black plate and the pink block on the purple plate.", note: "Three handovers through the table", file: "live11b_crosssort", duration: 509.2 },
     { id: "piper_orange", title: "Orange onto the black plate", task: "Put the orange on the black plate.", note: "Single arm", file: "run2_orange_black_plate", duration: 75.1 },
     { id: "piper_pink", title: "Pink block next to the orange", task: "Take a pink block off the purple plate and put it on the table next to the orange.", note: "Single arm", file: "run4_pink_block", duration: 116.6 },
-  ].map((e) => normEntry({ ...e, ...PIPER_CHAPS[e.file], type: "piper", _base: "media/piper/", poster: `${e.file}.jpg`, video: `${e.file}.mp4?v=1128a`, video_960: `${e.file}.mp4?v=1128a` }));
+  ].map((e) => normEntry({ ...e, ...PIPER_CHAPS[e.file], type: "piper", _base: "media/piper/", poster: `${e.file}.jpg`, video: `${e.file}.mp4?v=1129a`, video_960: `${e.file}.mp4?v=1129a` }));
   const REC_CAPTION = "Pink box height (OOD), TinyAstral-4B on the SO-ARM101: the ball slips out of the gripper, <code>place</code> reports <code>OFF_TARGET</code>, and the model decides to grasp it again. Rendered from the run log: camera views, the model's reasoning, each tool call and its result; model thinking is shown at reading speed, arm motion is fast-forwarded.";
   function piperPlayer(container, e) {
     const api = DP(container, e, { caption: `&ldquo;${esc(e.task)}&rdquo; ${esc(e.note)}. ${esc(PIPER_NOTE)}` });
