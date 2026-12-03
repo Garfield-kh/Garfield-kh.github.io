@@ -28,9 +28,8 @@ My research interests:
 * **[2026]** *[TinyAstral](https://garfield-kh.github.io/TinyAstral/)* released on arXiv
 * **[2026]** *Fast-VLA* released on arXiv
 * **[2026]** *MoCapAnything V2* accepted to **SIGGRAPH Asia 2026** (ACM TOG)
-* **[2026]** *MoCapAnything V2* released on arXiv
 * **[2026]** *MoCapAnything* accepted to **CVPR 2026**
-* **[2025]** *MoCapAnything* and *SWiT-4D* released on arXiv
+* **[2025]** *SWiT-4D* released on arXiv
 * **[2025]** Worked on the virtual-pet project
 * **[2024]** Worked on LLM/VLM inference acceleration (quantization, sparsification, attention)
 * **[2024]** *MotionMix* accepted to **AAAI 2024**
