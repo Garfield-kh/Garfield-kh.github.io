@@ -13,7 +13,7 @@ I am a **Senior Staff Engineer** at **Huawei Singapore Research Center**. I rece
 
 My research interests:
 
-* **Motion capture & generation:** 3D human pose estimation, dance generation, and unified motion capture & retargeting for arbitrary skeletons (the *MoCapAnything* series).
+* **Motion capture & generation:** 3D human pose estimation, dance generation, and unified motion capture & retargeting for arbitrary skeletons (the [*MoCapAnything*](https://animotionlab.github.io/MoCapAnythingV2/) series: [V1](https://animotionlab.github.io/MoCapAnything/), [V2](https://animotionlab.github.io/MoCapAnythingV2/)).
 * **Video generation & world models:** joint audio–video generation and world models for interactive simulation ([*ProxyVerse-15K*](https://garfield-kh.github.io/ProxyVerse-15K/)).
 * **Embodied AI:** vision-language-action models for robot manipulation, efficient closed-loop robot policies ([*Fast-VLA*](https://garfield-kh.github.io/FastVLA/)), and general-purpose embodied agents ([*TinyAstral*](https://garfield-kh.github.io/TinyAstral/)).
 * **Multimodal LLMs & VLMs:** multimodal understanding and reasoning, and efficient, deployable foundation models.
