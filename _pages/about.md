@@ -33,7 +33,6 @@ My research interests:
 * **[2025]** Worked on the virtual-pet project
 * **[2024]** Worked on LLM/VLM inference acceleration (quantization, sparsification, attention)
 * **[2024]** *MotionMix* accepted to **AAAI 2024**
-* **[2023]** On-device LLM for smart-home terminals released at the **China Mobile Global Partners Conference 2023**
 * **[2023]** *TM2D* and *Priority-centric* accepted to **ICCV 2023**
 * **[2023]** *PoseAug* journal extension published in **IEEE TPAMI**
 * **[2022]** *PoseTriplet* accepted to **CVPR 2022** (Oral)
